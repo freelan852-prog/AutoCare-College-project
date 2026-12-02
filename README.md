@@ -67,20 +67,6 @@ npm run preview
 
 Then open the preview URL (normally `http://localhost:4173`) and run Lighthouse in a Chrome Incognito window with extensions disabled. Clear site data first if old IndexedDB/cache data is present. The app uses a valid `robots.txt`; add a sitemap only after a public production hostname is configured.
 
-## 7. Production deployment (Render API + Vercel frontend)
-
-The Express API and Socket.IO service tracking need a persistent Node server, so deploy the backend on Render and the React frontend on Vercel. The root `render.yaml` configures the API service; the root `vercel.json` builds and serves the SPA with route fallback.
-
-1. Create a MongoDB Atlas database and allow the Render service to connect. Do not use the local MongoDB URL in production.
-2. In Render, create a Blueprint from this repository and configure `MONGO_URI`, `CLIENT_URL`, `STRIPE_SECRET_KEY`, and `STRIPE_WEBHOOK_SECRET` when prompted. Use a newly generated, strong secret for `JWT_SECRET`; Render can generate this from the blueprint. Set `CLIENT_URL` to the eventual Vercel site origin (no trailing slash). Set optional `CLIENT_URLS` in Render if more frontend origins need access.
-3. Deploy the API. Confirm `https://<render-service>.onrender.com/api/health` returns `{"status":"ok","app":"AutoCare API"}`.
-4. In Vercel, import the repository with the repository root as the project root. Add `VITE_API_URL=https://<render-service>.onrender.com/api` to the Production environment (and Preview if previews should use the same backend), then deploy. The production build fails clearly if this value is missing.
-5. Add the final Vercel site origin to Render's `CLIENT_URL`. If using a custom domain, use that domain as `CLIENT_URL` and include other allowed origins in `CLIENT_URLS`.
-6. In Stripe, configure a webhook endpoint at `https://<render-service>.onrender.com/api/payments/webhook` for `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, and `checkout.session.expired`. Copy the endpoint signing secret into Render as `STRIPE_WEBHOOK_SECRET`; use the live Stripe key only after production payment setup is ready.
-7. Register a customer account, then grant administrator access to the intended account directly in MongoDB (`users` collection, set that account's `role` to `admin`). Public registration intentionally cannot create admins.
-
-Keep all backend credentials in Render environment settings, never in GitHub or Vercel's `VITE_*` variables. The checked-in `.env.example` files contain placeholders only.
-
 ## 2. Customer workflow
 
 1. Register and log in.
@@ -194,6 +180,20 @@ The first two checks exercise transition rules and Socket.IO authorization/event
 - Customers can only book/pay for their own vehicles and services.
 - Test invalid signatures, cancelled Checkout, duplicate webhook delivery and cross-customer access.
 
-## 7. Current MVP boundaries
+## 7. Production deployment (Render API + Vercel frontend)
+
+The Express API and Socket.IO service tracking need a persistent Node server, so deploy the backend on Render and the React frontend on Vercel. The root `render.yaml` configures the API service; the root `vercel.json` builds and serves the SPA with route fallback.
+
+1. Create a MongoDB Atlas database and allow the Render service to connect. Do not use the local MongoDB URL in production.
+2. In Render, create a Blueprint from this repository and configure `MONGO_URI`, `CLIENT_URL`, `STRIPE_SECRET_KEY`, and `STRIPE_WEBHOOK_SECRET` when prompted. Use a newly generated, strong secret for `JWT_SECRET`; Render can generate this from the blueprint. Set `CLIENT_URL` to the eventual Vercel site origin (no trailing slash). Set optional `CLIENT_URLS` in Render if more frontend origins need access.
+3. Deploy the API. Confirm `https://<render-service>.onrender.com/api/health` returns `{"status":"ok","app":"AutoCare API"}`.
+4. In Vercel, import the repository with the repository root as the project root. Add `VITE_API_URL=https://<render-service>.onrender.com/api` to the Production environment (and Preview if previews should use the same backend), then deploy. The production build fails clearly if this value is missing.
+5. Add the final Vercel site origin to Render's `CLIENT_URL`. If using a custom domain, use that domain as `CLIENT_URL` and include other allowed origins in `CLIENT_URLS`.
+6. In Stripe, configure a webhook endpoint at `https://<render-service>.onrender.com/api/payments/webhook` for `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, and `checkout.session.expired`. Copy the endpoint signing secret into Render as `STRIPE_WEBHOOK_SECRET`; use the live Stripe key only after production payment setup is ready.
+7. Register a customer account, then grant administrator access to the intended account directly in MongoDB (`users` collection, set that account's `role` to `admin`). Public registration intentionally cannot create admins.
+
+Keep all backend credentials in Render environment settings, never in GitHub or Vercel's `VITE_*` variables. The checked-in `.env.example` files contain placeholders only.
+
+## 8. Current MVP boundaries
 
 This is a single-workshop college-project MVP. A dedicated staff dashboard, notifications and refunds can be added later. Stripe account eligibility and supported payment methods depend on the merchant's country and account approval; test-mode code integration does not guarantee live-payment eligibility.
