@@ -1,0 +1,223 @@
+.vehicles-page {
+    min-height: 100vh;
+    padding: 40px 6%;
+    background: #f5f7fb;
+    color: #172033;
+    font-family: Arial, sans-serif;
+}
+
+.vehicles-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    gap: 20px;
+}
+
+.vehicles-label {
+    color: #6366f1;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.vehicles-header h1 {
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.vehicles-header p,
+.form-description,
+.registered-heading p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.back-button {
+    padding: 12px 18px;
+    background: #111827;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.add-vehicle-section,
+.registered-vehicles {
+    background: white;
+    padding: 28px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+}
+
+.add-vehicle-section h2,
+.registered-heading h2 {
+    font-size: 20px;
+}
+
+.form-description {
+    margin: 8px 0 25px;
+}
+
+.vehicle-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.vehicle-form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.vehicle-form-group input,
+.vehicle-form-group select {
+    width: 100%;
+    height: 46px;
+    padding: 0 13px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    background: white;
+    outline: none;
+    font-size: 14px;
+}
+
+.vehicle-form-group input:focus,
+.vehicle-form-group select:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.add-vehicle-button {
+    margin-top: 23px;
+    padding: 13px 22px;
+    background: #4f46e5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.add-vehicle-button:hover {
+    background: #4338ca;
+}
+
+.add-vehicle-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.vehicle-error,
+.vehicle-success {
+    margin-top: 17px;
+    padding: 12px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.vehicle-error {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.vehicle-success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+/* REGISTERED VEHICLES */
+
+.registered-vehicles {
+    margin-top: 30px;
+}
+
+.registered-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.registered-heading p {
+    margin-top: 7px;
+}
+
+.vehicle-count {
+    padding: 8px 13px;
+    background: #eef2ff;
+    color: #4338ca;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.registered-vehicle-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+}
+
+.registered-vehicle-card {
+    padding: 22px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    transition: 0.2s;
+}
+
+.registered-vehicle-card:hover {
+    border-color: #a5b4fc;
+    transform: translateY(-3px);
+}
+
+.registered-vehicle-icon {
+    font-size: 30px;
+    margin-bottom: 16px;
+}
+
+.registered-vehicle-card h3 {
+    font-size: 17px;
+}
+
+.registration-number {
+    margin-top: 8px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.registered-vehicle-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+    color: #475569;
+    font-size: 12px;
+}
+
+.vehicle-message {
+    padding: 20px 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+@media (max-width: 650px) {
+    .vehicles-page {
+        padding: 25px 16px;
+    }
+
+    .vehicles-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .vehicle-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .add-vehicle-section,
+    .registered-vehicles {
+        padding: 20px;
+    }
+}

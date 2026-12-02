@@ -1,0 +1,784 @@
+
+:root {
+    --brand-green: #173f33;
+    --brand-green-hover: #225443;
+    --brand-navy: #18352d;
+    --brand-paper: #f3f6f3;
+    --brand-warm: #edf1eb;
+    --brand-border: #e1e8e2;
+    --brand-muted: #566b61;
+    --brand-success-bg: #e8f1eb;
+    --brand-success-text: #1b3a32;
+    --brand-danger-bg: #fae9e7;
+    --brand-danger-text: #8b332e;
+    --brand-warning-bg: #f5f0df;
+    --brand-warning-text: #755b1b;
+    --brand-display-font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --brand-body-font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Theme only the requested non-login screens. */
+.dashboard-layout,
+.vehicles-page,
+.booking-page,
+.admin-layout,
+.payment-result-page,
+.register-container,
+.service-tracking-page {
+    background: var(--brand-paper);
+    color: var(--brand-navy);
+    font-family: var(--brand-body-font);
+}
+
+.dashboard-layout h1,
+.dashboard-layout h2,
+.dashboard-layout h3,
+.dashboard-layout h4,
+.vehicles-page h1,
+.vehicles-page h2,
+.vehicles-page h3,
+.vehicles-page h4,
+.booking-page h1,
+.booking-page h2,
+.booking-page h3,
+.booking-page h4,
+.admin-layout h1,
+.admin-layout h2,
+.admin-layout h3,
+.admin-layout h4,
+.payment-result-page h1,
+.payment-result-page h2,
+.register-container h1,
+.register-container h2,
+.register-container h3,
+.service-tracking-page h1,
+.service-tracking-page h2,
+.service-tracking-page h3,
+.service-tracking-page h4 {
+    color: var(--brand-navy);
+    font-family: var(--brand-display-font);
+    letter-spacing: 0;
+}
+
+.dashboard-layout p,
+.vehicles-page p,
+.booking-page p,
+.admin-layout p,
+.payment-result-page p,
+.register-container p,
+.service-tracking-page p {
+    font-family: var(--brand-body-font);
+    letter-spacing: 0;
+    line-height: 1.6;
+}
+
+.dashboard-sidebar,
+.admin-sidebar,
+.register-left,
+.tracking-page-header {
+    background: var(--brand-green);
+    color: #fff;
+}
+
+.dashboard-sidebar h2,
+.admin-sidebar h2,
+.register-left h1,
+.register-left h2,
+.tracking-page-header h1 {
+    color: #fff;
+}
+
+.dashboard-sidebar .brand-symbol,
+.admin-sidebar .admin-logo,
+.register-brand-icon {
+    background: var(--brand-warm);
+    color: var(--brand-green);
+    border: 1px solid rgb(255 255 255 / 20%);
+    border-radius: 8px;
+}
+
+.dashboard-sidebar .sidebar-label,
+.admin-sidebar .admin-menu-label {
+    color: #c5d5ce;
+}
+
+.dashboard-sidebar .sidebar-nav a,
+.admin-sidebar .admin-navigation a {
+    border-radius: 6px;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+.dashboard-sidebar .sidebar-nav a:hover,
+.dashboard-sidebar .sidebar-nav a.active,
+.admin-sidebar .admin-navigation a:hover {
+    background: rgb(255 255 255 / 14%);
+    color: #fff;
+}
+
+.dashboard-sidebar .admin-sidebar-link {
+    background: rgb(255 255 255 / 9%);
+    border-color: rgb(255 255 255 / 20%);
+    color: #f0eede;
+}
+
+.dashboard-sidebar .logout-button,
+.admin-sidebar .admin-logout {
+    background: rgb(255 255 255 / 12%);
+    border: 1px solid rgb(255 255 255 / 16%);
+    color: #fff;
+    border-radius: 5px;
+}
+
+.dashboard-sidebar .logout-button:hover,
+.admin-sidebar .admin-logout:hover {
+    background: rgb(255 255 255 / 20%);
+}
+
+.dashboard-main,
+.admin-main {
+    background: var(--brand-paper);
+}
+
+.dashboard-header,
+.admin-header,
+.vehicles-header,
+.booking-header {
+    background: transparent;
+}
+
+.dashboard-header h1,
+.admin-header h1,
+.vehicles-header h1,
+.booking-header h1,
+.tracking-page-header h1 {
+    font-size: 32px;
+    line-height: 1.2;
+}
+
+.dashboard-header p,
+.admin-header p,
+.vehicles-header p,
+.booking-header p,
+.booking-section-heading p,
+.section-heading p,
+.admin-section-heading p,
+.form-description,
+.registered-heading p,
+.tracking-page-header p {
+    color: var(--brand-muted);
+}
+
+.dashboard-layout .dashboard-welcome-card h2 {
+    color: #fff;
+}
+
+.dashboard-layout .dashboard-welcome-card p {
+    color: #e1e9e5;
+}
+
+.tracking-page-header p,
+.register-left .register-hero p {
+    color: #e1e9e5;
+}
+
+.dashboard-header-actions a,
+.dashboard-action-button,
+.dashboard-actions a,
+.add-vehicle-button,
+.booking-submit-button,
+.no-vehicles button,
+.admin-update-button,
+.tracking-refresh-button,
+.tracking-error-card button,
+.payment-result-button,
+.register-button {
+    min-height: 42px;
+    padding: 11px 18px;
+    border: 1px solid #d9d6ca;
+    border-radius: 5px;
+    background: var(--brand-warm);
+    box-shadow: none;
+    color: var(--brand-green);
+    font-family: var(--brand-body-font);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.dashboard-header-actions a:hover,
+.dashboard-action-button:hover,
+.dashboard-actions a:hover,
+.add-vehicle-button:hover,
+.booking-submit-button:hover,
+.no-vehicles button:hover,
+.admin-update-button:hover,
+.tracking-refresh-button:hover,
+.tracking-error-card button:hover,
+.payment-result-button:hover,
+.register-button:hover {
+    background: #dedbd1;
+    border-color: #c8c4b8;
+    color: var(--brand-green);
+    transform: translateY(-1px);
+}
+
+.dashboard-header-actions a:disabled,
+.add-vehicle-button:disabled,
+.booking-submit-button:disabled,
+.admin-update-button:disabled,
+.tracking-refresh-button:disabled,
+.payment-result-button:disabled,
+.register-button:disabled {
+    opacity: .58;
+    transform: none;
+}
+
+.back-button,
+.booking-back-button {
+    min-height: 42px;
+    padding: 10px 16px;
+    border: 1px solid var(--brand-green);
+    border-radius: 5px;
+    background: transparent;
+    color: var(--brand-green);
+    font-family: var(--brand-body-font);
+    font-weight: 600;
+}
+
+.back-button:hover,
+.booking-back-button:hover {
+    background: var(--brand-green);
+    color: #fff;
+}
+
+.stat-card,
+.vehicle-card,
+.service-table-wrapper,
+.add-vehicle-section,
+.registered-vehicles,
+.registered-vehicle-card,
+.booking-form-card,
+.booking-history,
+.booking-history-card,
+.admin-stat-card,
+.admin-table-wrapper,
+.admin-tracking-card,
+.tracking-vehicle-card,
+.tracking-status-overview,
+.tracking-content-card,
+.tracking-error-card,
+.payment-result-card,
+.register-card {
+    border: 1px solid var(--brand-border);
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: none;
+}
+
+.stat-card span,
+.vehicle-details,
+.vehicle-card p,
+.section-heading p,
+.service-table td,
+.stat-card p,
+.registered-vehicle-details,
+.booking-section-heading p,
+.booking-vehicle-info p,
+.booking-history-details p,
+.admin-tracking-card p,
+.tracking-step-content p,
+.tracking-history-list p {
+    color: var(--brand-muted);
+}
+
+.stat-card h2,
+.stat-card strong,
+.vehicle-card h3,
+.registered-vehicle-card h3,
+.booking-history-card h3,
+.admin-tracking-card h3 {
+    color: var(--brand-navy);
+}
+
+.user-avatar,
+.admin-avatar {
+    border: 1px solid #d4dcd7;
+    background: #e9eee9;
+    color: var(--brand-green);
+}
+
+.vehicles-label,
+.booking-label,
+.tracking-eyebrow,
+.register-welcome,
+.register-tag {
+    color: var(--brand-green);
+}
+
+.tracking-page-header .tracking-eyebrow,
+.register-left .register-tag {
+    color: #e4dfc9;
+}
+
+.service-table,
+.admin-table {
+    color: var(--brand-navy);
+}
+
+.service-table th,
+.admin-table th {
+    background: #f2f0e9;
+    color: var(--brand-green);
+}
+
+.service-table td,
+.admin-table td {
+    border-bottom-color: #eeede7;
+}
+
+.service-table tbody tr:hover,
+.admin-table tbody tr:hover {
+    background: #fcfbf7;
+}
+
+.status-badge,
+.booking-status,
+.admin-tracking-badge.has-stage,
+.vehicle-count {
+    background: #e9eee9;
+    color: var(--brand-green);
+}
+
+.status-badge.confirmed,
+.booking-status.confirmed,
+.status-badge.in-progress,
+.booking-status.in-progress {
+    background: #e6edf1;
+    color: var(--brand-navy);
+}
+
+.status-badge.completed,
+.booking-status.completed,
+.vehicle-success,
+.booking-success,
+.dashboard-success,
+.admin-success {
+    background: var(--brand-success-bg);
+    color: var(--brand-success-text);
+}
+
+.status-badge.cancelled,
+.booking-status.cancelled,
+.vehicle-error,
+.booking-error,
+.dashboard-error,
+.admin-error,
+.register-error {
+    background: var(--brand-danger-bg);
+    color: var(--brand-danger-text);
+}
+
+.no-vehicles,
+.no-bookings,
+.empty-state,
+.vehicle-message,
+.tracking-awaiting-confirmation,
+.tracking-cancelled-banner,
+.tracking-connection.reconnecting,
+.tracking-connection.unavailable,
+.partial-notice {
+    background: var(--brand-warm);
+    color: var(--brand-warning-text);
+}
+
+.vehicle-count {
+    border-radius: 5px;
+}
+
+.vehicle-form-group input,
+.vehicle-form-group select,
+.booking-form-group input,
+.booking-form-group select,
+.booking-form-group textarea,
+.admin-tracking-form select,
+.admin-tracking-form textarea,
+.admin-tracking-form input,
+.register-form-group input {
+    border: 1px solid #cbd5d1;
+    border-radius: 5px;
+    background: #fff;
+    color: var(--brand-navy);
+    font-family: var(--brand-body-font);
+}
+
+.vehicle-form-group input:focus,
+.vehicle-form-group select:focus,
+.booking-form-group input:focus,
+.booking-form-group select:focus,
+.booking-form-group textarea:focus,
+.admin-tracking-form select:focus,
+.admin-tracking-form textarea:focus,
+.admin-tracking-form input:focus,
+.register-form-group input:focus {
+    border-color: var(--brand-green);
+    box-shadow: 0 0 0 3px rgb(27 58 50 / 12%);
+    outline: none;
+}
+
+.vehicle-form-group label,
+.booking-form-group label,
+.register-form-group label,
+.admin-tracking-form label {
+    color: var(--brand-navy);
+}
+
+.registered-vehicle-card:hover {
+    border-color: #9bad9f;
+    transform: translateY(-2px);
+}
+
+.registered-vehicle-icon,
+.vehicle-icon {
+    color: var(--brand-green);
+}
+
+.booking-history-details,
+.admin-tracking-meta,
+.admin-tracking-history li,
+.tracking-history-list li {
+    border-color: #eeede7;
+}
+
+.tracking-connection.connected {
+    background: var(--brand-success-bg);
+    color: var(--brand-success-text);
+}
+
+.tracking-step-marker {
+    border-color: #cbd5d1;
+    background: #f2f0e9;
+    color: var(--brand-muted);
+}
+
+.tracking-timeline-step.complete .tracking-step-marker {
+    border-color: var(--brand-green);
+    background: var(--brand-green);
+    color: #fff;
+}
+
+.tracking-timeline-step.complete:not(:last-of-type)::before {
+    background: var(--brand-green);
+}
+
+.tracking-timeline-step.active .tracking-step-marker,
+.tracking-active-label {
+    border-color: var(--brand-green);
+    background: #e9eee9;
+    color: var(--brand-green);
+    box-shadow: none;
+}
+
+.tracking-interrupted-label {
+    background: var(--brand-warning-bg);
+    color: var(--brand-warning-text);
+}
+
+.tracking-cancelled-banner,
+.tracking-awaiting-confirmation {
+    background: var(--brand-warning-bg);
+    color: var(--brand-warning-text);
+}
+
+.tracking-back-link,
+.tracking-results-heading > a,
+.tracking-history-list a,
+.booking-track-link,
+.payment-back-link,
+.register-login-link a {
+    color: var(--brand-green);
+}
+
+.tracking-back-link:hover,
+.payment-back-link:hover,
+.booking-track-link:hover {
+    color: var(--brand-navy);
+}
+
+.payment-result-icon.success-icon {
+    background: var(--brand-success-bg);
+    color: var(--brand-green);
+}
+
+.payment-result-icon.cancel-icon {
+    background: var(--brand-danger-bg);
+    color: var(--brand-danger-text);
+}
+
+.payment-result-card h1,
+.register-card h2 {
+    color: var(--brand-navy);
+}
+
+.payment-note,
+.payment-back-link,
+.register-description,
+.register-login-link {
+    color: var(--brand-muted);
+}
+
+.register-right {
+    background: var(--brand-paper);
+}
+
+.register-footer,
+.register-secure-note {
+    color: #c5d5ce;
+}
+
+.register-password-wrapper button {
+    color: var(--brand-green);
+}
+
+.dashboard-loading,
+.booking-loading,
+.admin-loading,
+.tracking-page-state {
+    background: var(--brand-paper);
+    color: var(--brand-green);
+    font-family: var(--brand-body-font);
+}
+
+@media (max-width: 650px) {
+    .dashboard-header h1,
+    .admin-header h1,
+    .vehicles-header h1,
+    .booking-header h1,
+    .tracking-page-header h1 {
+        font-size: 28px;
+    }
+}
+
+/* Shared page polish: one AutoCare palette, with a distinct canvas per task. */
+.vehicles-page,
+.booking-page,
+.admin-layout,
+.service-tracking-page,
+.payment-result-page,
+.register-container {
+    background-color: #f2f5f2;
+    background-image: linear-gradient(135deg, rgba(255, 255, 255, .68), transparent 52%);
+}
+
+.vehicles-page {
+    background-image:
+        radial-gradient(ellipse at 8% 0%, rgba(190, 211, 198, .42), transparent 32rem),
+        linear-gradient(135deg, rgba(255, 255, 255, .72), transparent 52%);
+}
+
+.booking-page {
+    background-color: #f5f4ef;
+    background-image:
+        radial-gradient(ellipse at 94% 0%, rgba(224, 216, 190, .38), transparent 34rem),
+        linear-gradient(135deg, rgba(255, 255, 255, .7), transparent 54%);
+}
+
+.admin-layout {
+    background-color: #eef3f0;
+    background-image:
+        radial-gradient(ellipse at 100% 0%, rgba(180, 203, 190, .35), transparent 36rem),
+        linear-gradient(135deg, rgba(255, 255, 255, .55), transparent 48%);
+}
+
+.service-tracking-page {
+    background-color: #f1f5f2;
+    background-image:
+        radial-gradient(ellipse at 85% 25%, rgba(192, 211, 198, .38), transparent 30rem),
+        linear-gradient(180deg, #f7f8f5, #eef3f0);
+}
+
+.payment-result-page {
+    background-color: #f3f5f1;
+    background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(190, 211, 198, .48), transparent 34rem),
+        linear-gradient(135deg, rgba(255, 255, 255, .75), transparent 58%);
+}
+
+.register-container {
+    background-color: #f4f5f1;
+    background-image: linear-gradient(115deg, #1b3a32 0%, #1b3a32 45%, #f4f5f1 45%, #f4f5f1 100%);
+}
+
+.vehicles-header,
+.booking-header,
+.admin-header {
+    padding-bottom: 22px;
+    border-bottom: 1px solid rgba(27, 58, 50, .12);
+}
+
+.vehicles-label,
+.booking-label {
+    display: inline-block;
+    margin-bottom: 5px;
+    font-size: 10px;
+    letter-spacing: 1.7px;
+}
+
+.add-vehicle-section,
+.registered-vehicles,
+.booking-form-card,
+.booking-history,
+.admin-stat-card,
+.admin-table-wrapper,
+.admin-tracking-card,
+.tracking-vehicle-card,
+.tracking-status-overview,
+.tracking-content-card,
+.payment-result-card,
+.register-card {
+    box-shadow: 0 8px 24px rgba(20, 45, 37, .045);
+}
+
+.add-vehicle-section,
+.registered-vehicles,
+.booking-form-card,
+.booking-history,
+.admin-stat-card,
+.admin-tracking-card,
+.tracking-vehicle-card,
+.tracking-status-overview,
+.tracking-content-card {
+    border-radius: 11px;
+}
+
+.registered-vehicle-card,
+.booking-history-card {
+    border-radius: 10px;
+    transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.registered-vehicle-card:hover,
+.booking-history-card:hover {
+    box-shadow: 0 10px 24px rgba(20, 45, 37, .08);
+}
+
+.payment-result-card {
+    border-radius: 14px;
+    box-shadow: 0 20px 55px rgba(20, 45, 37, .1);
+}
+
+.admin-stat-card {
+    border-top: 3px solid #1b3a32;
+}
+
+.admin-stat-card:nth-child(2) { border-top-color: #718b7b; }
+.admin-stat-card:nth-child(3) { border-top-color: #b6a875; }
+.admin-stat-card:nth-child(4) { border-top-color: #6d8794; }
+.admin-stat-card:nth-child(5) { border-top-color: #9a766c; }
+
+.tracking-page-header {
+    background-image: linear-gradient(115deg, #1b3a32, #254d42);
+}
+
+@media (max-width: 700px) {
+    .vehicles-page,
+    .booking-page {
+        background-image:
+            radial-gradient(ellipse at 100% 0%, rgba(190, 211, 198, .3), transparent 24rem),
+            linear-gradient(135deg, rgba(255, 255, 255, .65), transparent 58%);
+    }
+
+    .vehicles-header,
+    .booking-header,
+    .admin-header {
+        padding-bottom: 17px;
+    }
+
+    .register-container {
+        background: #f4f5f1;
+    }
+}
+
+
+/* Primary actions share one high-contrast brand treatment. */
+.dashboard-actions a,
+.add-vehicle-button,
+.booking-submit-button,
+.admin-update-button,
+.tracking-refresh-button,
+.tracking-error-card button,
+.payment-result-button,
+.register-button,
+.admin-login-submit {
+    border: 1px solid var(--brand-green);
+    background: var(--brand-green);
+    color: #fff;
+    box-shadow: 0 5px 14px rgb(23 63 51 / 12%);
+}
+
+.dashboard-actions a:hover,
+.add-vehicle-button:hover,
+.booking-submit-button:hover,
+.admin-update-button:hover,
+.tracking-refresh-button:hover,
+.tracking-error-card button:hover,
+.payment-result-button:hover,
+.register-button:hover,
+.admin-login-submit:hover {
+    border-color: var(--brand-green-hover);
+    background: var(--brand-green-hover);
+    color: #fff;
+}
+
+.dashboard-actions a:focus-visible,
+.add-vehicle-button:focus-visible,
+.booking-submit-button:focus-visible,
+.admin-update-button:focus-visible,
+.tracking-refresh-button:focus-visible,
+.payment-result-button:focus-visible,
+.register-button:focus-visible {
+    outline: 3px solid #9aaf9f;
+    outline-offset: 3px;
+}
+
+.vehicles-page,
+.booking-page,
+.service-history-page,
+.service-tracking-page,
+.payment-result-page {
+    font-family: var(--brand-body-font);
+}
+
+.vehicles-header h1,
+.booking-header h1,
+.service-history-header h1,
+.tracking-page-header h1,
+.payment-result-card h1 {
+    letter-spacing: -.7px;
+    font-weight: 750;
+}
+
+.vehicle-form-group input,
+.vehicle-form-group select,
+.booking-form-group input,
+.booking-form-group select,
+.booking-form-group textarea,
+.admin-tracking-form select,
+.admin-tracking-form textarea,
+.admin-tracking-form input {
+    min-height: 44px;
+}
+
+.service-table th,
+.admin-table th {
+    font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .customer-navigation a,
+    .customer-logout,
+    .dashboard-actions a,
+    .registered-vehicle-card {
+        transition: none !important;
+    }
+}

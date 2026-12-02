@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: autocare-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.15.0
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: SERVICE_PRICES_JSON
+        value: '{"General Service":2999,"Engine Repair":8999,"Oil Change":1499,"Brake Repair":3999,"AC Repair":3499,"Other":2500}'
